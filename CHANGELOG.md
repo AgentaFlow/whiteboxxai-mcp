@@ -9,6 +9,12 @@ MCP/SDK versioning and support policy.
 
 ## [Unreleased]
 
+### Changed
+- The `whitebox_risk_register_list`, `whitebox_risk_register_get` and
+  `whitebox_risk_register_portfolio` descriptions now document the residual (after-controls)
+  rating the backend returns, and tell the model to report a null residual as "not assessed"
+  rather than at the inherent score. Description-only: no tool, argument or return shape changed.
+
 ## [0.3.2] - 2026-10-27
 
 ### Added

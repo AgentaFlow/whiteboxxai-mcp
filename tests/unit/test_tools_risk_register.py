@@ -40,6 +40,27 @@ def mcp_with_fake_session(monkeypatch):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "tool_name",
+    [
+        "whitebox_risk_register_list",
+        "whitebox_risk_register_get",
+        "whitebox_risk_register_portfolio",
+    ],
+)
+async def test_descriptions_say_a_null_residual_is_not_assessed(
+    mcp_with_fake_session, tool_name
+):
+    # The model reads these descriptions, and a risk nobody assessed comes back with null residual
+    # fields. Without this wording an agent can report the inherent score as the residual one.
+    mcp, _ = mcp_with_fake_session
+    description = mcp._tool_manager.get_tool(tool_name).description
+    assert "residual" in description
+    assert "not assessed" in description
+    assert "inherent" in description
+
+
+@pytest.mark.asyncio
 async def test_list_delegates_to_sdk(mcp_with_fake_session):
     mcp, fake_client = mcp_with_fake_session
     tool = mcp._tool_manager.get_tool("whitebox_risk_register_list")
