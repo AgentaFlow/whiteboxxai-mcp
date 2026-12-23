@@ -8544,7 +8544,7 @@
     }
   },
   {
-    "description": "Get a single AI risk register entry by ID.",
+    "description": "Get a single AI risk register entry by ID.\n\n        Includes the inherent rating (`likelihood`, `impact`, `risk_score`,\n        `severity`) and the recorded residual rating (`residual_likelihood`,\n        `residual_impact`, `residual_risk_score`, `residual_assessed_at`). The\n        residual fields are null when nobody has assessed the risk: report\n        that as \"not assessed\", not as the inherent score.\n        ",
     "inputSchema": {
       "properties": {
         "entry_id": {
@@ -8566,7 +8566,7 @@
     }
   },
   {
-    "description": "List AI risk register entries, optionally filtered.\n\n        Args:\n            status: One of identified, assessed, mitigation_planned, mitigated, closed\n            severity: One of low, medium, high, critical\n            category: Risk category (org-specific taxonomy, e.g. bias, drift, security)\n            model_id: Restrict to risks linked to one registered model\n            limit: Page size\n            skip: Page offset\n\n        Returns:\n            {\"items\": [...], \"total\": int, \"skip\": int, \"limit\": int} --\n            each item includes `iso42001_clause_refs`, the ISO 42001 clause\n            IDs (e.g. \"ISO42001-8.3\") this risk maps to.\n        ",
+    "description": "List AI risk register entries, optionally filtered.\n\n        Args:\n            status: One of identified, assessed, mitigation_planned, mitigated, closed\n            severity: One of low, medium, high, critical\n            category: Risk category (org-specific taxonomy, e.g. bias, drift, security)\n            model_id: Restrict to risks linked to one registered model\n            limit: Page size\n            skip: Page offset\n\n        Returns:\n            {\"items\": [...], \"total\": int, \"skip\": int, \"limit\": int} --\n            each item includes `iso42001_clause_refs`, the ISO 42001 clause\n            IDs (e.g. \"ISO42001-8.3\") this risk maps to, and the recorded\n            residual rating: `residual_likelihood`, `residual_impact`,\n            `residual_risk_score`, `residual_assessed_at`. These are null when\n            the risk has not been assessed: say \"not assessed\", never report\n            the inherent `risk_score` in their place. `severity` is the\n            inherent rating and is what the `severity` filter matches.\n        ",
     "inputSchema": {
       "properties": {
         "category": {
@@ -8639,7 +8639,7 @@
     }
   },
   {
-    "description": "Get the likelihood x impact heat map and top open risks across\n        the organization's risk register.\n        ",
+    "description": "Get the likelihood x impact heat map and top open risks across\n        the organization's risk register.\n\n        `heatmap`, `open_by_severity` and `top_risks` are the inherent view\n        (before controls). `residual_heatmap`, `residual_open_by_severity` and\n        `top_residual_risks` are the residual view (after controls) and count\n        only open risks with a recorded residual rating.\n        `residual_assessed_count` and `residual_not_assessed_count` say how many\n        open risks are in and out of that view: when the not-assessed count is\n        above zero the residual map is not the whole register: report those risks\n        as \"not assessed\", never at their inherent score.\n        ",
     "inputSchema": {
       "properties": {},
       "title": "whitebox_risk_register_portfolioArguments",
